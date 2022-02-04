@@ -4,7 +4,7 @@
 GET http://<api-endpoint>/api/v1/compilers
 
 # Sample Result
-HTTP/1.1 200 OK
+`HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 Date: Wed, 02 Feb 2022 21:42:10 GMT
 Content-Length: 85
@@ -22,6 +22,6 @@ Connection: close
       ]
     }
   ]
-}
+}`
 
 
