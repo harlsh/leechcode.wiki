@@ -10,7 +10,7 @@ Our database Postgres also runs in a docker container. And we're using docker-co
 It's not perfect still since we're still figuring out docker networks to communicate between containers.
 
 As you can tell,
-## *we love docker*
+``*we love docker*
 
 ### Testing
 Currently, we're using go test for the basic unit tests and `sqlmock` as a mock database.
