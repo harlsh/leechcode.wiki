@@ -1,5 +1,3 @@
-#Leechcode Wiki!
-
 Leechcode is the free version of leetcode.
 
 Why should leetcode be free?
