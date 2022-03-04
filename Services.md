@@ -2,7 +2,7 @@ As of now, the backend supports has two main functions:
 1. Storing and handling the problems.
 2. Executing the code.
 
-## Architecture
+### Architecture
 Well, our code execution engine **Piston** runs in its own docker container and our problems service runs in another.
 
 Our database Postgres also runs in a docker container. And we're using docker-compose to bind them all together.
@@ -12,10 +12,10 @@ It's not perfect still since we're still figuring out docker networks to communi
 As you can tell,
 ## *we love docker*
 
-## Testing
+### Testing
 Currently, we're using go test for the basic unit tests and `sqlmock` as a mock database.
 
-## Sample end points
+### Sample end points
 ```
 GET http://localhost:8080/api/v1/problems
 ```
