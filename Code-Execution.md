@@ -4,11 +4,14 @@ Well, the main problem in our project is executing code on the server. There are
 2. How do you handle forever loops?
 3. How can you fairly execute everyone's code with equal resources?
 4. Too many languages to support
+5. Network calls
+6. Where to store the output?
+7. What's the execution time?
 
 ## Solution
 *Run the code in a container. Duh.*
 
-But wait. Containers are too slow and if you still JVM every time you spin up a container, it's gonna take at least 5 minutes just to execute once.
+But wait. Containers are too slow and if you install JVM every time you spin up a container, it's gonna take at least 5 minutes just to execute once.
 
 ## What's a better solution?
 We decided to use https://github.com/engineer-man/piston.
