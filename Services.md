@@ -6,11 +6,10 @@ As of now, the backend supports has two main functions:
 Well, our code execution engine **Piston** runs in its own docker container and our problems service runs in another.
 
 Our database Postgres also runs in a docker container. And we're using docker-compose to bind them all together.
-
-It's not perfect still since we're still figuring out docker networks to communicate between containers.
+I've also set up with docker network for communication between containers.
 
 As you can tell,
-``*we love docker*
+`*we love docker*`
 
 ### Testing
 Currently, we're using go test for the basic unit tests and `sqlmock` as a mock database.
