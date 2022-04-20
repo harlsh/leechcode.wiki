@@ -1,12 +1,12 @@
-As of now, the backend supports has two main functions:
+As of now, the backend supports has three main functions:
 1. Storing and handling the problems.
 2. Executing the code.
+3. Maintaining the progress of the user
 
 ### Architecture
-Well, our code execution engine **Piston** runs in its own docker container and our problems service runs in another.
-
-Our database Postgres also runs in a docker container. And we're using docker-compose to bind them all together.
-I've also set up with docker network for communication between containers.
+Our code execution engine **Piston** runs in its own docker container and our problems service runs in another.
+Our Postgres database also runs in a docker container. And we're using docker-compose to orchestrate them all together.
+I've also set up docker network for communication between containers.
 
 As you can tell,
 `*we love docker*`
@@ -14,18 +14,18 @@ As you can tell,
 ### Testing
 Currently, we're using go test for the basic unit tests and `sqlmock` as a mock database.
 
-### Sample end points
+### List of all end points
 ```
-GET http://localhost:8080/api/v1/problems
-```
-```
-GET http://localhost:8080/api/v1/problems/coin-change/
+GET /api/v1/problems
 ```
 ```
-DELETE http://localhost:8080/api/v1/problems/coin-change/
+GET /api/v1/problems/coin-change/
 ```
 ```
-POST http://localhost:8080/api/v1/problems  HTTP/1.1
+DELETE /api/v1/problems/coin-change/
+```
+```
+POST /api/v1/problems  
 Content-Type: application/json
 
 {
@@ -39,6 +39,22 @@ Content-Type: application/json
     "hints": "Think of sub-problems"
 }
 ```
+```
+POST /api/v1/execute HTTP/1.1 
+Content-Type: application/json
+
+{
+"userId": "1",
+ "problemSlug": "two-sum",
+  "code": "package main\nimport \"fmt\"\nfunc main() {fmt.Println(\"hello world\")}", 
+  "language": "go"
+}
+```
+```
+GET /api/v1/submission/<userId>
+```
+
+
 
 #### Execute Endpoint
 
